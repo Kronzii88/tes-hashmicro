@@ -22,13 +22,5 @@
     "grade": 88,
     "subject": "Science",
     "createdAt": "2025-09-28T02:29:28.726Z"
-  },
-  {
-    "id": "ec480d36-2f12-4003-be05-6cf5405047c7",
-    "name": "dzihani",
-    "age": 19,
-    "grade": 99,
-    "subject": "History",
-    "createdAt": "2025-09-28T02:44:12.184Z"
   }
 ]
