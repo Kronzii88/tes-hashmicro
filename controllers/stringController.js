@@ -9,7 +9,7 @@ exports.show = (req, res) => {
 };
 
 exports.compare = (req, res) => {
-  const { input1 = "", input2 = "", caseType = "sensitive" } = req.body;
+  let { input1 = "", input2 = "", caseType = "sensitive" } = req.body;
   input1 = input1.trim();
   input2 = input2.trim();
 
