@@ -1,0 +1,47 @@
+<h2>Edit Student</h2>
+
+<form action="/students/<%= student.id %>/update" method="POST" class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input
+      type="text"
+      name="name"
+      class="form-control"
+      value="<%= student.name %>"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Age</label>
+    <input
+      type="number"
+      name="age"
+      class="form-control"
+      value="<%= student.age %>"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Subject</label>
+    <input
+      type="text"
+      name="subject"
+      class="form-control"
+      value="<%= student.subject %>"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Grade</label>
+    <input
+      type="number"
+      name="grade"
+      step="0.01"
+      class="form-control"
+      value="<%= student.grade %>"
+      required
+    />
+  </div>
+  <button type="submit" class="btn btn-warning">Update</button>
+  <a href="/students" class="btn btn-secondary">Cancel</a>
+</form>

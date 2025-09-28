@@ -1,0 +1,36 @@
+<h2>Statistics</h2>
+<p>This is where you can display charts or summaries about students.</p>
+
+<ul>
+  <li>Total Students: <%= stats.totalStudents %></li>
+  <li>Average Grade: <%= stats.averageGrade %></li>
+  <li>Average Age: <%= stats.averageAge %></li>
+</ul>
+
+<h2>Top Performer</h2>
+<% if (stats.topPerformer) { %>
+<p>
+  <strong><%= stats.topPerformer.name %></strong> - Grade: <%=
+  stats.topPerformer.grade %>, Age: <%= stats.topPerformer.age %>, Subject: <%=
+  stats.topPerformer.subject %>
+</p>
+<% } else { %>
+<p>No students yet.</p>
+<% } %>
+
+<h2>Grade Distribution</h2>
+<ul>
+  <% for (const bucket in stats.gradeDistribution) { %>
+  <li><%= bucket %>: <%= stats.gradeDistribution[bucket] %></li>
+  <% } %>
+</ul>
+
+<h2>Subject Statistics</h2>
+<ul>
+  <% for (const subject in stats.subjectStats) { %>
+  <li>
+    <%= subject %>: Count = <%= stats.subjectStats[subject].count %>, Avg Grade
+    = <%= stats.subjectStats[subject].averageGrade %>
+  </li>
+  <% } %>
+</ul>

@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Student List</h2>
+  <a href="/students/add" class="btn btn-primary">+ Add Student</a>
+</div>
+
+<table class="table table-striped table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Subject</th>
+      <th>Grade</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (students.length === 0) { %>
+    <tr>
+      <td colspan="5" class="text-center">No students found</td>
+    </tr>
+    <% } else { %> <% students.forEach(student => { %>
+    <tr>
+      <td><%= student.name %></td>
+      <td><%= student.age %></td>
+      <td><%= student.subject %></td>
+      <td><%= student.grade %></td>
+      <td>
+        <a
+          href="/students/<%= student.id %>/edit"
+          class="btn btn-sm btn-warning"
+          >Edit</a
+        >
+        <a
+          href="/students/<%= student.id %>/delete"
+          class="btn btn-sm btn-danger"
+          onclick="return confirm('Delete this student?')"
+          >Delete</a
+        >
+      </td>
+    </tr>
+    <% }) %> <% } %>
+  </tbody>
+</table>

@@ -1,0 +1,36 @@
+<h2>Add New Student</h2>
+
+<form action="/students" method="POST" class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" name="name" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Age</label>
+    <input type="number" name="age" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Subject</label>
+    <select name="subject" class="form-control" required>
+      <option value="">-- Select Subject --</option>
+      <option value="Mathematics">Mathematics</option>
+      <option value="English">English</option>
+      <option value="Science">Science</option>
+      <option value="History">History</option>
+      <option value="Geography">Geography</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Grade</label>
+    <input
+      type="number"
+      name="grade"
+      step="0.01"
+      class="form-control"
+      required
+    />
+  </div>
+  <button type="submit" class="btn btn-success">Save</button>
+  <a href="/students" class="btn btn-secondary">Cancel</a>
+</form>

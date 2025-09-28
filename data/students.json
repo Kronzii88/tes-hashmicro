@@ -1,0 +1,34 @@
+[
+  {
+    "id": "17b45290-dd0e-4300-b6c6-6bc8d8d8776f",
+    "name": "ezyh",
+    "age": 17,
+    "grade": 85,
+    "subject": "Mathematics",
+    "createdAt": "2025-09-28T02:15:38.953Z"
+  },
+  {
+    "id": "361f14be-839d-4164-8a1c-69cd96178d82",
+    "name": "dzikron",
+    "age": 16,
+    "grade": 90,
+    "subject": "English",
+    "createdAt": "2025-09-28T02:16:10.373Z"
+  },
+  {
+    "id": "0908887d-37e2-494d-9d2d-7c12a4dd6b2b",
+    "name": "arofi",
+    "age": 14,
+    "grade": 88,
+    "subject": "Science",
+    "createdAt": "2025-09-28T02:29:28.726Z"
+  },
+  {
+    "id": "ec480d36-2f12-4003-be05-6cf5405047c7",
+    "name": "dzihani",
+    "age": 19,
+    "grade": 99,
+    "subject": "History",
+    "createdAt": "2025-09-28T02:44:12.184Z"
+  }
+]

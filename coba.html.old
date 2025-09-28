@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System - MVC Application</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .header {
+        text-align: center;
+        color: white;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .app-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .feature-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-card h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+        border-bottom: 3px solid #667eea;
+        padding-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: #555;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e1e5e9;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-right: 10px;
+        margin-bottom: 10px;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+      }
+
+      .btn-danger:hover {
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+      }
+
+      .students-list {
+        margin-top: 20px;
+      }
+
+      .student-item {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .student-info {
+        flex: 1;
+      }
+
+      .student-info h4 {
+        margin: 0 0 5px 0;
+        color: #333;
+      }
+
+      .student-info p {
+        margin: 0;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .result-display {
+        background: #f8f9fa;
+        border-left: 4px solid #667eea;
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .result-display h4 {
+        margin: 0 0 10px 0;
+        color: #333;
+      }
+
+      .percentage-result {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #667eea;
+        margin: 10px 0;
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      .statistics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .stat-card h3 {
+        margin: 0 0 10px 0;
+        font-size: 2rem;
+      }
+
+      .stat-card p {
+        margin: 0;
+        opacity: 0.9;
+      }
+
+      @media (max-width: 768px) {
+        .app-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Hashmicro Node JS Test</h1>
+        <h1>Student Management System</h1>
+        <p>MVC Architecture with OOP Design Patterns</p>
+      </div>
+
+      <div class="app-grid">
+        <!-- Modul Student Management -->
+        <div class="feature-card">
+          <h2>📚 Student Management (CRUD)</h2>
+          <form id="studentForm">
+            <div class="form-group">
+              <label for="studentName">Student Name:</label>
+              <input type="text" id="studentName" required />
+            </div>
+            <div class="form-group">
+              <label for="studentAge">Age:</label>
+              <input type="number" id="studentAge" min="1" max="100" required />
+            </div>
+            <div class="form-group">
+              <label for="studentGrade">Grade:</label>
+              <input
+                type="number"
+                id="studentGrade"
+                min="0"
+                max="100"
+                step="0.1"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="studentSubject">Subject:</label>
+              <select id="studentSubject" required>
+                <option value="">Select Subject</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Science">Science</option>
+                <option value="English">English</option>
+                <option value="History">History</option>
+              </select>
+            </div>
+            <button type="submit" class="btn">Add Student</button>
+            <button
+              type="button"
+              class="btn"
+              onclick="app.controller.clearForm()"
+            >
+              Clear Form
+            </button>
+          </form>
+
+          <div class="students-list" id="studentsList">
+            <!-- Students will be displayed here -->
+          </div>
+        </div>
+
+        <!-- String Comparison Feature -->
+        <div class="feature-card">
+          <h2>🔍 String Character Comparison</h2>
+          <form id="comparisonForm">
+            <div class="form-group">
+              <label for="input1">First Input:</label>
+              <input
+                type="text"
+                id="input1"
+                placeholder="e.g., ABBCD"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="input2">Second Input:</label>
+              <input
+                type="text"
+                id="input2"
+                placeholder="e.g., Gallant Duck"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="caseType">Case Sensitivity:</label>
+              <select id="caseType" required>
+                <option value="sensitive">Case Sensitive</option>
+                <option value="insensitive">Case Insensitive</option>
+              </select>
+            </div>
+            <button type="submit" class="btn">Compare Strings</button>
+          </form>
+
+          <div id="comparisonResult"></div>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="feature-card full-width">
+          <h2>📊 Statistics Dashboard</h2>
+          <div class="statistics" id="statisticsContainer">
+            <!-- Statistics will be displayed here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Base Model Class (Parent Class)
+      class BaseModel {
+        constructor() {
+          this.id = this.generateId();
+          this.createdAt = new Date();
+        }
+
+        generateId() {
+          return Math.random().toString(36).substr(2, 9);
+        }
+
+        validate() {
+          throw new Error("Validate method must be implemented by child class");
+        }
+
+        toJSON() {
+          return JSON.stringify(this);
+        }
+      }
+
+      // Student Model (Inherits from BaseModel)
+      class StudentModel extends BaseModel {
+        constructor(name, age, grade, subject) {
+          super();
+          this.name = name;
+          this.age = age;
+          this.grade = grade;
+          this.subject = subject;
+        }
+
+        validate() {
+          // Nested if statements for validation
+          if (!this.name || this.name.trim() === "") {
+            if (this.name === null) {
+              return { valid: false, message: "Name cannot be null" };
+            } else if (this.name === undefined) {
+              return { valid: false, message: "Name is undefined" };
+            } else {
+              return { valid: false, message: "Name cannot be empty" };
+            }
+          }
+
+          if (!this.age || this.age < 1 || this.age > 100) {
+            if (this.age < 1) {
+              return { valid: false, message: "Age must be at least 1" };
+            } else if (this.age > 100) {
+              return { valid: false, message: "Age cannot exceed 100" };
+            } else {
+              return { valid: false, message: "Age is required" };
+            }
+          }
+
+          if (this.grade < 0 || this.grade > 100) {
+            return { valid: false, message: "Grade must be between 0 and 100" };
+          }
+
+          return { valid: true, message: "Student data is valid" };
+        }
+
+        // Mathematics operations
+        calculateGradeCategory() {
+          // Nested if with mathematics
+          if (this.grade >= 90) {
+            if (this.grade >= 95) {
+              return { category: "A+", points: 4.0, bonus: this.grade * 0.05 };
+            } else {
+              return { category: "A", points: 3.7, bonus: this.grade * 0.03 };
+            }
+          } else if (this.grade >= 80) {
+            if (this.grade >= 85) {
+              return { category: "B+", points: 3.3, bonus: this.grade * 0.02 };
+            } else {
+              return { category: "B", points: 3.0, bonus: this.grade * 0.01 };
+            }
+          } else if (this.grade >= 70) {
+            return { category: "C", points: 2.0, bonus: 0 };
+          } else {
+            return { category: "F", points: 0, bonus: 0 };
+          }
+        }
+      }
+
+      // String Comparison Model (Inherits from BaseModel)
+      class StringComparisonModel extends BaseModel {
+        constructor(input1, input2, caseSensitive = true) {
+          super();
+          this.input1 = input1;
+          this.input2 = input2;
+          this.caseSensitive = caseSensitive;
+        }
+
+        validate() {
+          if (!this.input1 || !this.input2) {
+            return { valid: false, message: "Both inputs are required" };
+          }
+          return { valid: true, message: "Inputs are valid" };
+        }
+
+        calculateMatchPercentage() {
+          const validation = this.validate();
+          if (!validation.valid) {
+            return { percentage: 0, details: validation.message };
+          }
+
+          let processedInput1 = this.caseSensitive
+            ? this.input1
+            : this.input1.toLowerCase();
+          let processedInput2 = this.caseSensitive
+            ? this.input2
+            : this.input2.toLowerCase();
+
+          let matchedChars = [];
+          let totalChars = processedInput1.length;
+          let matchCount = 0;
+
+          // Nested loops for character comparison
+          for (let i = 0; i < processedInput1.length; i++) {
+            let currentChar = processedInput1[i];
+            let found = false;
+
+            // Inner nested loop
+            for (let j = 0; j < processedInput2.length; j++) {
+              if (currentChar === processedInput2[j]) {
+                // Nested if to avoid duplicates
+                if (!matchedChars.includes(currentChar)) {
+                  matchedChars.push(currentChar);
+                  matchCount++;
+                  found = true;
+                  break;
+                } else {
+                  found = true;
+                  break;
+                }
+              }
+            }
+          }
+
+          // Mathematics calculation
+          let percentage = Math.round((matchCount / totalChars) * 100);
+
+          return {
+            percentage: percentage,
+            matchedChars: matchedChars,
+            totalChars: totalChars,
+            matchCount: matchCount,
+            details: `Found ${matchCount} unique matching characters out of ${totalChars} total characters`,
+          };
+        }
+      }
+
+      // Controller Class (MVC Pattern)
+      class StudentController {
+        constructor() {
+          this.students = [];
+          this.view = new StudentView();
+          this.initializeEventListeners();
+        }
+
+        initializeEventListeners() {
+          document
+            .getElementById("studentForm")
+            .addEventListener("submit", (e) => {
+              e.preventDefault();
+              this.addStudent();
+            });
+
+          document
+            .getElementById("comparisonForm")
+            .addEventListener("submit", (e) => {
+              e.preventDefault();
+              this.compareStrings();
+            });
+        }
+
+        // CRUD Operations
+        addStudent() {
+          const name = document.getElementById("studentName").value;
+          const age = parseInt(document.getElementById("studentAge").value);
+          const grade = parseFloat(
+            document.getElementById("studentGrade").value
+          );
+          const subject = document.getElementById("studentSubject").value;
+
+          const student = new StudentModel(name, age, grade, subject);
+          const validation = student.validate();
+
+          if (!validation.valid) {
+            alert(validation.message);
+            return;
+          }
+
+          this.students.push(student);
+          this.view.renderStudents(this.students);
+          this.view.renderStatistics(this.calculateStatistics());
+          this.clearForm();
+        }
+
+        updateStudent(id, updatedData) {
+          const index = this.students.findIndex((student) => student.id === id);
+          if (index !== -1) {
+            Object.assign(this.students[index], updatedData);
+            this.view.renderStudents(this.students);
+            this.view.renderStatistics(this.calculateStatistics());
+          }
+        }
+
+        deleteStudent(id) {
+          this.students = this.students.filter((student) => student.id !== id);
+          this.view.renderStudents(this.students);
+          this.view.renderStatistics(this.calculateStatistics());
+        }
+
+        getStudent(id) {
+          return this.students.find((student) => student.id === id);
+        }
+
+        clearForm() {
+          document.getElementById("studentForm").reset();
+        }
+
+        compareStrings() {
+          const input1 = document.getElementById("input1").value;
+          const input2 = document.getElementById("input2").value;
+          const caseType = document.getElementById("caseType").value;
+
+          const comparison = new StringComparisonModel(
+            input1,
+            input2,
+            caseType === "sensitive"
+          );
+
+          const result = comparison.calculateMatchPercentage();
+          this.view.renderComparisonResult(result, input1, input2, caseType);
+        }
+
+        // Mathematics and nested loops for statistics
+        calculateStatistics() {
+          if (this.students.length === 0) {
+            return {
+              totalStudents: 0,
+              averageGrade: 0,
+              averageAge: 0,
+              topPerformer: null,
+            };
+          }
+
+          let totalGrade = 0;
+          let totalAge = 0;
+          let gradeCategories = { "A+": 0, A: 0, "B+": 0, B: 0, C: 0, F: 0 };
+          let subjectStats = {};
+
+          // Nested loops for statistics calculation
+          for (let i = 0; i < this.students.length; i++) {
+            let student = this.students[i];
+            totalGrade += student.grade;
+            totalAge += student.age;
+
+            // Calculate grade category
+            let category = student.calculateGradeCategory();
+            gradeCategories[category.category]++;
+
+            // Subject statistics with nested if
+            if (subjectStats[student.subject]) {
+              if (subjectStats[student.subject].count) {
+                subjectStats[student.subject].count++;
+                subjectStats[student.subject].totalGrade += student.grade;
+              } else {
+                subjectStats[student.subject].count = 1;
+                subjectStats[student.subject].totalGrade = student.grade;
+              }
+            } else {
+              subjectStats[student.subject] = {
+                count: 1,
+                totalGrade: student.grade,
+              };
+            }
+          }
+
+          // Mathematics calculations
+          let averageGrade =
+            Math.round((totalGrade / this.students.length) * 100) / 100;
+          let averageAge =
+            Math.round((totalAge / this.students.length) * 100) / 100;
+
+          // Find top performer
+          let topPerformer = this.students.reduce((top, student) =>
+            student.grade > top.grade ? student : top
+          );
+
+          return {
+            totalStudents: this.students.length,
+            averageGrade: averageGrade,
+            averageAge: averageAge,
+            topPerformer: topPerformer,
+            gradeCategories: gradeCategories,
+            subjectStats: subjectStats,
+          };
+        }
+      }
+
+      // View Class (MVC Pattern)
+      class StudentView {
+        renderStudents(students) {
+          const container = document.getElementById("studentsList");
+
+          if (students.length === 0) {
+            container.innerHTML =
+              '<p style="text-align: center; color: #666; margin-top: 20px;">No students added yet.</p>';
+            return;
+          }
+
+          container.innerHTML = students
+            .map((student) => {
+              const gradeInfo = student.calculateGradeCategory();
+              return `
+                        <div class="student-item">
+                            <div class="student-info">
+                                <h4>${student.name}</h4>
+                                <p><strong>Age:</strong> ${student.age} | <strong>Subject:</strong> ${student.subject}</p>
+                                <p><strong>Grade:</strong> ${student.grade}% (${gradeInfo.category}) | <strong>Points:</strong> ${gradeInfo.points}</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-danger" onclick="app.controller.deleteStudent('${student.id}')">
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+            })
+            .join("");
+        }
+
+        renderComparisonResult(result, input1, input2, caseType) {
+          const container = document.getElementById("comparisonResult");
+
+          container.innerHTML = `
+                    <div class="result-display">
+                        <h4>Comparison Result</h4>
+                        <p><strong>Input 1:</strong> "${input1}" (${
+            result.totalChars
+          } characters)</p>
+                        <p><strong>Input 2:</strong> "${input2}"</p>
+                        <p><strong>Case Type:</strong> ${
+                          caseType === "sensitive"
+                            ? "Case Sensitive"
+                            : "Case Insensitive"
+                        }</p>
+                        <p><strong>Matched Characters:</strong> [${result.matchedChars.join(
+                          ", "
+                        )}]</p>
+                        <div class="percentage-result">${
+                          result.percentage
+                        }%</div>
+                        <p>${result.details}</p>
+                    </div>
+                `;
+        }
+
+        renderStatistics(stats) {
+          const container = document.getElementById("statisticsContainer");
+
+          if (stats.totalStudents === 0) {
+            container.innerHTML =
+              '<p style="text-align: center; color: #666;">Add some students to see statistics.</p>';
+            return;
+          }
+
+          container.innerHTML = `
+                    <div class="stat-card">
+                        <h3>${stats.totalStudents}</h3>
+                        <p>Total Students</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${stats.averageGrade}%</h3>
+                        <p>Average Grade</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${stats.averageAge}</h3>
+                        <p>Average Age</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${
+                          stats.topPerformer ? stats.topPerformer.name : "N/A"
+                        }</h3>
+                        <p>Top Performer</p>
+                    </div>
+                `;
+        }
+      }
+
+      // Application Singleton Pattern
+      class Application {
+        constructor() {
+          if (Application.instance) {
+            return Application.instance;
+          }
+
+          this.controller = new StudentController();
+          Application.instance = this;
+        }
+
+        init() {
+          console.log("Student Management System initialized with MVC pattern");
+          // Initialize with sample data for demonstration
+          this.controller.view.renderStatistics(
+            this.controller.calculateStatistics()
+          );
+        }
+      }
+
+      // Initialize Application
+      const app = new Application();
+      app.init();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9852b6af26e8e77e',t:'MTc1ODg4OTIwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

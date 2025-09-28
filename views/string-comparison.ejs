@@ -1,0 +1,36 @@
+<h2>String Comparison</h2>
+
+<form action="/string-comparison" method="POST" class="mb-4">
+  <div class="mb-3">
+    <label class="form-label">First String</label>
+    <input type="text" name="input1" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Second String</label>
+    <input type="text" name="input2" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Case Sensitivity</label>
+    <select name="caseType" class="form-select">
+      <option value="sensitive">Case-Sensitive</option>
+      <option value="insensitive">Case-Insensitive</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Compare</button>
+</form>
+
+<% if (typeof error !== "undefined" && error) { %>
+<div class="alert alert-danger"><%= error %></div>
+<% } %> <% if (typeof result !== "undefined" && result) { %>
+<div class="alert alert-success">
+  <h5>Result</h5>
+  <p><strong>Input 1:</strong> <%= result.input1 %></p>
+  <p><strong>Input 2:</strong> <%= result.input2 %></p>
+  <p><strong>Case:</strong> <%= result.caseType %></p>
+  <p>
+    <strong>Matched Characters:</strong> <%= result.matchedChars.join(", ") %>
+  </p>
+  <p><strong>Details:</strong> <%= result.details %></p>
+  <p><strong>Match Percentage:</strong> <%= result.percentage %>%</p>
+</div>
+<% } %>
